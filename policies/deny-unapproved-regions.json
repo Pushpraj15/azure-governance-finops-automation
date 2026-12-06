@@ -1,0 +1,18 @@
+{
+  "properties": {
+    "displayName": "Allow only India and USA Azure Regions",
+    "policyType": "Custom",
+    "mode": "Indexed",
+    "policyRule": {
+      "if": {
+        "not": {
+          "field": "location",
+          "in": ["centralindia", "eastus"]
+        }
+      },
+      "then": {
+        "effect": "deny"
+      }
+    }
+  }
+}
